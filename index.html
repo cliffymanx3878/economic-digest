@@ -84,6 +84,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .reading-view .ai-summary { background: var(--accent-bg); padding: 18px 22px; margin: 4px 0 32px; }
 .reading-view .ai-summary-label { font-family: var(--serif); font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: var(--accent); margin-bottom: 10px; }
 .reading-view .ai-summary p { font-size: 15px; line-height: 1.85; color: var(--ink-soft); margin: 0; }
+.reading-view .ai-summary-note { font-size: 12px; color: var(--ink-muted); margin-top: 10px !important; }
 .reading-view .no-desc { color: var(--ink-muted); font-style: italic; }
 
 .update-banner { display: none; background: var(--accent); color: #fff; text-align: center; padding: 11px 16px; font-size: 14px; cursor: pointer; letter-spacing: 0.5px; position: sticky; top: 0; z-index: 200; }
@@ -120,7 +121,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     <p class="masthead-sub">Global Economic Daily Digest</p>
     <div class="masthead-meta">
       <span class="masthead-date">2026年12月1日 · 星期一</span>
-      <span style="font-size:12px;color:var(--ink-muted);">云端自动更新 · 2026-12-01 18:55</span>
+      <span style="font-size:12px;color:var(--ink-muted);">云端自动更新 · 2026-12-01 21:12</span>
     </div>
   </div>
 </header>
@@ -156,7 +157,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 <footer class="footer">
   <p>国际来源：Reuters · Financial Times · The Economist · NYT Business · BBC Business · CNBC · NPR</p>
   <p>国内来源：财新网 · 第一财经 · 证券时报 · 财联社</p>
-  <p style="margin-top:8px;">由 GitHub Actions 每小时云端自动更新 · 内容版权归原媒体所有</p>
+  <p style="margin-top:8px;">由 GitHub Actions 每日定时更新（07:15 / 12:15 / 20:15）· 内容版权归原媒体所有</p>
+  <p>站内 AI 摘要由大模型基于公开报道自动生成，可能存在误差，仅供参考，不构成任何投资建议</p>
 </footer>
 
 <script>
@@ -164,196 +166,165 @@ const ALL_ARTICLES = [
   {
     "title": "黄金、原油、伦铜，11月全球大宗商品集体遭遇重挫，金价创逾13年最大跌幅",
     "link": "https://www.yicai.com/news/103462484.html",
-    "pubDate": "2026-12-01T18:47:41+08:00",
+    "pubDate": "2026-12-01T20:54:22+08:00",
     "description": "第一财经 2026-12-01 16:46:43 听新闻\n\n11月全球大宗商品集体遭遇重挫：WTI原油期货11月录得六年来最大月度跌幅，黄金三个月累跌17.9%，创超过13年最大跌幅，伦铜价格也创2011年以来最差月度跌幅。地缘政治、人工智能（AI）交易、全球央行政策各种不确定性交织，令大宗商品的短...",
     "image": "",
     "sourceId": "yicai",
     "sourceName": "第一财经",
     "sourceFull": "第一财经",
     "paywall": false,
-    "aiSummary": "2026年11月，全球大宗商品集体重挫。黄金三个月累计下跌17",
     "articleId": "a0"
-  },
-  {
-    "title": "看不见的终点：美联储尚未抵达，市场早已到站",
-    "link": "https://opinion.caixin.com/2026-12-01/102510454.html",
-    "pubDate": "2026-12-01T18:47:39+08:00",
-    "description": "2026年的美国利率市场经历了一次方向性的转折。在2024年9月至2025年12月累计降息175个基点之后，美联储在2026年上半年按兵不动，并于9月重启加息，将联邦基金目标区间上调25个基点至3.75%-4.00%。10月会议虽维持利率不变，但已有票委投票支持再度加息。通胀的粘性与依旧强劲的经济增...",
-    "image": "",
-    "sourceId": "caixin",
-    "sourceName": "财新网",
-    "sourceFull": "财新网",
-    "paywall": true,
-    "aiSummary": "2026年美国利率市场发生方向性转折。在经历前期累计175个基点的",
-    "articleId": "a1"
   },
   {
     "title": "今年全国楼市政策已超千条，房企年末冲刺“翘尾”行情",
     "link": "https://www.yicai.com/news/103462691.html",
-    "pubDate": "2026-12-01T18:47:41+08:00",
+    "pubDate": "2026-12-01T20:54:22+08:00",
     "description": "第一财经 2026-12-01 18:20:09 听新闻\n\n2026年，楼市政策端“很忙”。\n\n机构数据显示，今年以来，全国各地楼市政策已超1000条，其中公积金相关政策超530条，是频次最高的方向，提取用途也一路拓宽到物业费、住房装修、税费、购买车位、城市更新等。\n\n政策出了千条，市场买不买账？从...",
     "image": "",
     "sourceId": "yicai",
     "sourceName": "第一财经",
     "sourceFull": "第一财经",
     "paywall": false,
-    "aiSummary": "2026年全国楼市政策密集出台超1000条，其中公积金",
-    "articleId": "a2"
+    "aiSummary": "2026年全国已出台超1000条楼市政策，公积金政策超530条。虽11月百强房企销售额环比缩水至2360.1亿元、千亿房企降至7家，但核心地段优质项目仍热销。年末在业绩冲刺下新房成交或阶段性翘尾。此外，38个省市已落地商品住房销售制度改革细则。中指研究院预计，2027年中性情形下新房销售面积降约13%，开发投资降约25%，行业正向供求新平衡过渡。",
+    "articleId": "a1"
   },
   {
-    "title": "A股放量回升，科创50指数站上60日线，跨年行情可期",
-    "link": "https://www.yicai.com/news/103460806.html",
-    "pubDate": "2026-12-01T18:47:41+08:00",
-    "description": "第一财经 2026-11-30 21:13:47 听新闻\n\n11月30日A股延续了11月27日的反弹，在存储和芯片等市场热点板块带领下，科创50指数领涨。截至当日收盘，科创50上涨5.63%，报收1422点，成功站上60日均线，今年以来涨幅达5.79%，跑赢中证银行指数（同期涨幅为5.57%）；上证...",
-    "image": "",
-    "sourceId": "yicai",
-    "sourceName": "第一财经",
-    "sourceFull": "第一财经",
+    "title": "创业板做市开闸在即，谁能入场？如何改变当下投资生态？",
+    "link": "https://www.cls.cn/detail/2549849",
+    "pubDate": "2026-12-01T20:54:39+08:00",
+    "description": "财联社12月1日讯（实习记者 雪莹 记者 林坚）继国常会提到要实施好存量政策，谋划出台增量政策后，深交所随之做出改革动作。11月22日，深交所发布创业板做市细则，意味着创业板做市商制度即将开启。创业板也成为A股继科创板、北交所之后，第三个引入股票做市商机制的板块。‌‌\n\n制度开闸在即，市场最关心的问...",
+    "image": "https://image.cls.cn/images/20261201/2eWta50acz_832x946.gif",
+    "sourceId": "cls",
+    "sourceName": "财联社",
+    "sourceFull": "财联社",
     "paywall": false,
-    "aiSummary": "11月30日，A股放量回升，沪深京三市成交额近2",
-    "articleId": "a3"
+    "aiSummary": "深交所发布创业板做市细则，创业板成为A股第三个引入做市商机制的板块。梳理显示共有20家券商符合申请资格。\n\n做市业务有望为券商带来价差与费用减免等直接收入，平滑业绩波动，并协同投行与机构业务；但该业务属于重资本投入，且面临月度和年度绩效指标的严苛监管考核。\n\n对市场而言，做市制度将补齐创业板流动性短板、收窄买卖价差、平抑异常波动，进一步完善A股混合交易制度体系。",
+    "articleId": "a2"
   },
   {
     "title": "英伟达最新人事安排引关注：新设首席合规官 要向黄仁勋汇报",
     "link": "https://www.cls.cn/detail/2549690",
-    "pubDate": "2026-12-01T18:47:58+08:00",
+    "pubDate": "2026-12-01T20:54:39+08:00",
     "description": "财联社12月1日讯（编辑 刘蕊）美东时间周一，英伟达新设首席合规官一职，该岗位负责监管出口管制相关事务，人选确定后将向刚刚复职的CEO黄仁勋汇报。\n\n眼下，黄仁勋即将接受美国国会就公司海外业务展开的质询。在公司治理问题正受到外界严格审视的当下，这一最新岗位的设立可能会引发有关公司治理独立性的争议，并...",
     "image": "",
     "sourceId": "cls",
     "sourceName": "财联社",
     "sourceFull": "财联社",
     "paywall": false,
-    "articleId": "a4"
+    "aiSummary": "英伟达宣布设立首席合规官、首席安全官及全球情报与国家安全副总裁，均直接向CEO黄仁勋汇报。其中首席合规官负责出口管制等事务，其汇报路径由原计划向董事会专门委员会汇报改为向黄仁勋及董事会汇报，引发市场对公司治理独立性及创始人过度依赖的质疑。当前黄仁勋即将接受美国国会就海外业务和出口控制政策的问询与听证。分析指出，公司风波尚未落幕，治理信心重塑至关重要，短期内股价或受新闻消息驱动而加剧波动。",
+    "articleId": "a3"
   },
   {
-    "title": "英伟达芯片租赁价据悉暴跌高达40% “大空头”伯里：恐怕还要跌",
+    "title": "英伟达芯片租赁价据悉暴跌高达40% “大空头”伯里：恐怕还要跌！",
     "link": "https://www.cls.cn/detail/2549622",
-    "pubDate": "2026-12-01T18:47:58+08:00",
+    "pubDate": "2026-12-01T20:54:39+08:00",
     "description": "财联社12月1日讯（编辑 马兰）英伟达GPU正面临价格下跌的困境，这可能对新云公司、大型数据中心服务商以及下游人工智能公司产生广泛的影响。\n\n据The Information报道，英伟达部分最先进服务器芯片的多年期合同租赁价格在短短几周内下跌了30%至40%。如果这一趋势持续，英伟达可能将感受到压力...",
     "image": "https://image.cls.cn/images/20261201/ef3M3KlX3C_579x462.png",
     "sourceId": "cls",
     "sourceName": "财联社",
     "sourceFull": "财联社",
     "paywall": false,
-    "aiSummary": "据财联社报道，英伟达GPU租赁价格近期出现显著下滑，部分先进",
-    "articleId": "a5"
+    "aiSummary": "受美国出口管制致本地供过于求、融资成本上升及数据中心建设瓶颈影响，英伟达GPU多年期租赁价格数周内大跌30%至40%，SpaceX与Featherless AI等均证实Blackwell系列降价，短期按需租金亦有下降。投资者伯里警告跌势或刚开始。租金暴跌直接挤压云服务商利润率，可能导致其削减芯片订单。瑞穗预测，若英伟达产品售价下降4%至13%，其毛利率或降4至12个百分点，并对业绩及远期每股收益构成下行压力。",
+    "articleId": "a4"
   },
   {
-    "title": "毕业去向落实率要超97%，大学生回炉读技校越来越多",
-    "link": "https://www.yicai.com/news/103460480.html",
-    "pubDate": "2026-12-01T18:47:41+08:00",
-    "description": "第一财经 2026-11-30 19:33:06 听新闻\n\n当前，越来越多高分考生和大学毕业生选择就读技工学校。\n\n人力资源社会保障部等5部门近日联合印发的《关于推进技工教育高质量特色发展的意见》（下称《意见》）明确，“十五五”期间，全国技工院校在校生规模和职业培训规模力争保持总体稳定，毕业生毕业去...",
+    "title": "亚马逊将在一天内发行130亿美元的可转换债券 | 据报道，亚马逊将在一天内发行130亿美元的可转换债券，票面利率为0.25%至0.75%。",
+    "link": "https://www.yicai.com/brief/103463095.html",
+    "pubDate": "2026-12-01T20:54:22+08:00",
+    "description": "20:44【亚马逊将在一天内发行130亿美元的可转换债券】据报道，亚马逊将在一天内发行130亿美元的可转换债券，票面利率为0.25%至0.75%。",
     "image": "",
     "sourceId": "yicai",
     "sourceName": "第一财经",
     "sourceFull": "第一财经",
     "paywall": false,
-    "aiSummary": "人社部等五部门近日印发《意见》，明确“十五五”期间技工院校毕业生",
+    "aiSummary": "据第一财经报道，亚马逊计划在一天内发行总额达130亿美元的可转换债券，票面利率设定在0.25%至0.75%之间。此项大规模融资展示了该公司在低票面利率条件下的强劲融资能力。市场普遍认为，亚马逊通过发行低利息的可转债，能够在锁定低廉融资成本的同时筹集巨额资金，为其未来的业务扩展、技术研发或债务结构优化提供充沛的资金支持，但未来若发生转股也可能对现有股东权益带来稀释效应。",
+    "articleId": "a5"
+  },
+  {
+    "title": "英伟达携供应链巨头 推进5000亿美元算力基建计划",
+    "link": "https://www.cls.cn/detail/2549835",
+    "pubDate": "2026-12-01T20:54:39+08:00",
+    "description": "财联社12月1日讯（编辑 赵昊）当地时间周二（12月1日），英伟达在GTC大会上宣布，正与多家供应链合作伙伴扩大在美国的计算系统及零部件生产，同时通过职业培训、技能认证和高校合作等方式，加大对本土劳动力的培养力度。\n\n参与此次制造业扩张的企业包括美光科技、德州仪器、台积电、安靠（Amkor）、康宁、...",
+    "image": "https://image.cls.cn/images/20261201/946L3T1Xfn_909x334.png",
+    "sourceId": "cls",
+    "sourceName": "财联社",
+    "sourceFull": "财联社",
+    "paywall": false,
     "articleId": "a6"
   },
   {
-    "title": "监管机构拟划设专用空域 兼顾农业无人机作业与飞行安全",
-    "link": "https://www.caixin.com/2026-12-01/102510537.html",
-    "pubDate": "2026-12-01T18:47:39+08:00",
-    "description": "【财新网】农业无人机应用规模持续扩大，如何兼顾农时需求与飞行安全，成为监管面临的新课题。11月30日，国家空管办综合局发布《农用无人驾驶航空器飞行管理暂行办法（征求意见稿）》（下称“征求意见稿”），提出在管制空域内划设固定或临时农业专用空域，并建立白名单制度，为农业无人机作业提供便利。\n\n农业无人机...",
-    "image": "https://img.caixin.com/2026-12-01/179611967923338_560_373.jpg",
+    "title": "习近平同金正恩会谈：坚定维护各自战略利益和地区和平稳定大局",
+    "link": "https://international.caixin.com/2026-12-01/102510585.html",
+    "pubDate": "2026-12-01T20:54:20+08:00",
+    "description": "",
+    "image": "",
     "sourceId": "caixin",
     "sourceName": "财新网",
     "sourceFull": "财新网",
     "paywall": true,
-    "aiSummary": "11月30日，国家空管办发布《农用无人驾驶航空器",
     "articleId": "a7"
   },
   {
-    "title": "金正恩一行抵达北京",
-    "link": "https://international.caixin.com/2026-12-01/102510386.html",
-    "pubDate": "2026-12-01T18:47:39+08:00",
-    "description": "【财新网】据新华社消息，12月1日，应中共中央总书记、中华人民共和国主席习近平邀请对中国进行国事访问的朝鲜劳动党总书记、朝鲜民主主义人民共和国国务委员长金正恩抵达北京。\n\n据朝中社消息，金正恩是于11月30日晚间乘专列离开平壤。",
-    "image": "https://img.caixin.com/2026-12-01/179610605073055_560_373.jpg",
-    "sourceId": "caixin",
-    "sourceName": "财新网",
-    "sourceFull": "财新网",
-    "paywall": true,
-    "aiSummary": "据新华社和朝中社消息，应中共中央总书记、国家主席习近平",
+    "title": "黄仁勋接受闭门问询前，英伟达连发15篇文章划发展重点",
+    "link": "https://www.yicai.com/news/103463050.html",
+    "pubDate": "2026-12-01T20:54:22+08:00",
+    "description": "第一财经 2026-12-01 20:29:40 听新闻\n\n12月1日，英伟达（NVDA.O）GTC华盛顿大会演讲开始前，英伟达官网一口气发布了15篇文章，涉及太空计算、开源模型、供应链、物理AI等。\n\n英伟达CEO黄仁勋可能缺席现场，当天他将出席美国众议院的闭门问询。从英伟达官网看，公司超大规模与...",
+    "image": "",
+    "sourceId": "yicai",
+    "sourceName": "第一财经",
+    "sourceFull": "第一财经",
+    "paywall": false,
+    "aiSummary": "英伟达于GTC华盛顿大会期间发布15篇文章，公布多项重大业务布局。公司联合SpaceX推出了搭载Vera Rubin NVL72系统的Space Computing全栈平台，将数据中心拓展至轨道；在推理市场，分别与Cerebras建立战略合作、与Groq达成技术授权；软件及科学计算方面，宣布了开源模型Nemotron 4 Super、CUDA-X库cuPlasma等产品。此外，英伟达及其合作伙伴计划在美国生产高达5000亿美元的先进计算基础设施，预计2026年提供超30万个美国制造业岗位。上述发布能否在CEO黄仁勋出席众议院闭门问询及管理层动荡之际提振市场信心仍需观察。",
     "articleId": "a8"
+  },
+  {
+    "title": "英伟达发布太空版Vera Rubin系统Kyber Galaxy 明年将搭载于SpaceX卫星进入近地轨道",
+    "link": "https://www.cls.cn/detail/2549950",
+    "pubDate": "2026-12-01T20:54:39+08:00",
+    "description": "财联社12月1日讯（编辑 李莹）AI算力竞赛正从地面延伸至太空。英伟达与SpaceX联合设计的轨道AI系统Kyber Galaxy，把72颗GPU集成在约为地面机架三分之一大小的机箱中，明年将随SpaceX卫星升空。\n\n英伟达美东时间12月1日宣布，已开发出一套专为太空部署设计的AI系统Kyber ...",
+    "image": "https://image.cls.cn/images/20261201/mMeb77n0FI_2136x712.png",
+    "sourceId": "cls",
+    "sourceName": "财联社",
+    "sourceFull": "财联社",
+    "paywall": false,
+    "aiSummary": "英伟达宣布与SpaceX联合推出专为太空部署的AI系统Kyber Galaxy，计划于明年搭载SpaceX卫星升空。该系统基于Vera Rubin NVL72架构，通过NVLink技术连接72颗Rubin GPU与36颗Vera CPU，机箱体积缩减至地面机架的三分之一，完全依靠太阳能供电，旨在通过轨道数据中心扩展推理算力。SpaceX作为英伟达核心客户，此前已融资400亿美元采购GPU。然而，鉴于芯片升空后难以回收处置，贷款机构目前正寻求在条款中加入限制，防止抵押GPU被送入太空。",
+    "articleId": "a9"
+  },
+  {
+    "title": "机票价格水平十年未涨，民航业何时走出低效内卷",
+    "link": "https://www.yicai.com/news/103463073.html",
+    "pubDate": "2026-12-01T20:54:22+08:00",
+    "description": "第一财经 2026-12-01 20:38:12\n\n近期，多家航空公司陆续发声，反对低水平内卷。\n\n第一财经记者梳理历年财报发现，2026年上半年，国内三大航的客公里收益基本停留在十年前的水平，而国内航线客公里收益均较15年前下降超过20%。\n\n15年间，中国民航市场规模大幅增长，但航空公司每运输一...",
+    "image": "",
+    "sourceId": "yicai",
+    "sourceName": "第一财经",
+    "sourceFull": "第一财经",
+    "paywall": false,
+    "articleId": "a10"
   },
   {
     "title": "【数据看盘】多路资金激烈博弈稀土龙头，超5亿元资金买入PCB人气股",
     "link": "https://www.cls.cn/detail/2549709",
-    "pubDate": "2026-12-01T18:47:58+08:00",
+    "pubDate": "2026-12-01T20:54:39+08:00",
     "description": "沪深股通今日合计成交2693.57亿。板块主力资金方面，有色金属板块主力资金净流入居首。ETF成交方面，稀土ETF嘉实（516150）成交额环比增长214%。龙虎榜方面，稀土永磁概念今日逆势走强，中国稀土强势涨停，获国泰海通证券上海江苏路营业部买入6361万，开源证券西安西大街营业部买入3026万，...",
     "image": "https://image.cls.cn/images/20261201/1dibppB991_506x669.png",
     "sourceId": "cls",
     "sourceName": "财联社",
     "sourceFull": "财联社",
     "paywall": false,
-    "aiSummary": "今日沪深股通合计成交2693.57亿元。市场呈现结构化博弈，",
-    "articleId": "a9"
-  },
-  {
-    "title": "蔚来三季度净亏损收窄至3280万元 | 12月1日，蔚来发布2026年三季度财报。",
-    "link": "https://www.yicai.com/brief/103462777.html",
-    "pubDate": "2026-12-01T18:47:41+08:00",
-    "description": "18:35【蔚来三季度净亏损收窄至3280万元】12月1日，蔚来发布2026年三季度财报。最新财务数据显示，2026年第三季度净亏损为3280万元人民币（490万美元），较2025年同期的34.805亿元和2026年第二季度的5.28亿元大幅收窄；扣除基于股份的薪酬费用及证券集体诉讼准备金后，202...",
-    "image": "",
-    "sourceId": "yicai",
-    "sourceName": "第一财经",
-    "sourceFull": "第一财经",
-    "paywall": false,
-    "aiSummary": "12月1日，蔚来发布2026年第三季度财报。数据显示，公司当",
-    "articleId": "a10"
-  },
-  {
-    "title": "外交部：中方将对法国等49国单方面免签政策延长至2028年底",
-    "link": "https://www.cls.cn/detail/2549490",
-    "pubDate": "2026-12-01T18:47:58+08:00",
-    "description": "12月1日，外交部发言人毛宁主持例行记者会，有记者问：中方对有关国家的单方面免签政策将于今年年底到期，该政策是否会延期？\n\n对此毛宁表示，为进一步扩大高水平对外开放，持续便利中外人员往来，中方决定将对法国等49国单方面免签政策延长至2028年12月31日。具体信息请关注外交部领事司和中国驻外使领馆发...",
-    "image": "",
-    "sourceId": "cls",
-    "sourceName": "财联社",
-    "sourceFull": "财联社",
-    "paywall": false,
-    "aiSummary": "12月1日，外交部发言人毛宁在例行记者会上宣布，为",
     "articleId": "a11"
   },
   {
-    "title": "非法收受财物2.43亿余元 叶寒冰一审被判死缓",
-    "link": "https://www.cls.cn/detail/2549662",
-    "pubDate": "2026-12-01T18:47:58+08:00",
-    "description": "2026年12月1日，重庆市第五中级人民法院一审公开宣判四川省政府原党组成员、副省长，省公安厅原党委书记、厅长叶寒冰受贿案，对被告人叶寒冰以受贿罪判处死刑，缓期二年执行，剥夺政治权利终身，并处没收个人全部财产；对追缴在案的叶寒冰犯罪所得财物及孳息依法上缴国库，不足部分继续追缴。\n\n经审理查明：200...",
-    "image": "https://image.cls.cn/images/20261201/j9X1tJqC4l_560x378.png",
-    "sourceId": "cls",
-    "sourceName": "财联社",
-    "sourceFull": "财联社",
-    "paywall": false,
-    "aiSummary": "2026年12月1日，重庆市第五中级人民法院对四川省原副",
-    "articleId": "a12"
-  },
-  {
-    "title": "两融余额重回2.2万亿 一线调研：加杠杆热情起来了吗",
-    "link": "https://www.cls.cn/detail/2549335",
-    "pubDate": "2026-12-01T18:47:58+08:00",
-    "description": "财联社12月1日讯（记者 王晨）融资保证金比例下调后的第一个交易日，两融余额重回2.2万亿元。11月30日，全市场两融余额较上一交易日增加577.79亿元。自2024年“9·24”行情启动以来，单日增量仅次于当年10月8日的1074.86亿元。\n\n这近578亿元的增量，是新客户入场，还是老客户交易得...",
-    "image": "https://image.cls.cn/images/20261201/ZMjy3s7kD7_803x544.png",
-    "sourceId": "cls",
-    "sourceName": "财联社",
-    "sourceFull": "财联社",
-    "paywall": false,
-    "aiSummary": "融资保证金比例下调首日（11月30日），全市场两融余额重",
-    "articleId": "a13"
-  },
-  {
-    "title": "美媒：特朗普正考虑让美国政府入股英伟达 | 据报道，特朗普正考虑让美国政府入股英伟达。",
-    "link": "https://www.yicai.com/brief/103462771.html",
-    "pubDate": "2026-12-01T18:47:41+08:00",
-    "description": "18:33【美媒：特朗普正考虑让美国政府入股英伟达】据报道，特朗普正考虑让美国政府入股英伟达。",
+    "title": "今天起个人可确定明年个税减税项目",
+    "link": "https://www.yicai.com/news/103461345.html",
+    "pubDate": "2026-12-01T20:54:22+08:00",
+    "description": "第一财经 2026-12-01 10:04:30 听新闻\n\n你若想在2027年1月单位发工资时享受减税优惠政策，那么12月份别忘了去确认你的个税专项附加扣除项目信息。\n\n12月1日，个人在税务总局开发的个人所得税APP上“专项附加扣除”页面上，可以确认2027年相关扣除项目。相关扣除项目确认后且信息...",
     "image": "",
     "sourceId": "yicai",
     "sourceName": "第一财经",
     "sourceFull": "第一财经",
     "paywall": false,
-    "aiSummary": "据第一财经援引美媒消息，特朗普正考虑让美国政府入股人工智能芯片巨头英伟",
-    "articleId": "a14"
+    "articleId": "a12"
   },
   {
     "title": "Federal regulators close United Fidelity in biggest U.S. bank closure since 2024",
@@ -365,99 +336,55 @@ const ALL_ARTICLES = [
     "sourceName": "NPR Business",
     "sourceFull": "NPR 商业",
     "paywall": false,
-    "aiSummary": "美国联邦监管机构近日宣布关闭印第安纳州的联合富达银行（United Fidelity",
-    "articleId": "a15"
+    "articleId": "a13"
   },
   {
-    "title": "今天起个人可确定明年个税减税项目",
-    "link": "https://www.yicai.com/news/103461345.html",
-    "pubDate": "2026-12-01T18:47:41+08:00",
-    "description": "第一财经 2026-12-01 10:04:30 听新闻\n\n你若想在2027年1月单位发工资时享受减税优惠政策，那么12月份别忘了去确认你的个税专项附加扣除项目信息。\n\n12月1日，个人在税务总局开发的个人所得税APP上“专项附加扣除”页面上，可以确认2027年相关扣除项目。相关扣除项目确认后且信息...",
+    "title": "AI进化速递丨Deepseek官网正式放出具身智能方向人才岗位 | ①Deepseek官网正式放出具身智能方向人才岗位；",
+    "link": "https://www.yicai.com/brief/103463085.html",
+    "pubDate": "2026-12-01T20:54:22+08:00",
+    "description": "20:41【AI进化速递丨Deepseek官网正式放出具身智能方向人才岗位】①Deepseek官网正式放出具身智能方向人才岗位；②英伟达连发15篇文章，提及与SpaceX合作部署太空计算；③智元完成最新一轮融资 估值超600亿元；④京东JoyAI开启邀请制公测；⑤摩尔线程：公司联合合作伙伴打造AI ...",
     "image": "",
     "sourceId": "yicai",
     "sourceName": "第一财经",
     "sourceFull": "第一财经",
     "paywall": false,
-    "aiSummary": "自2026年12月1日至31日，纳税人需",
-    "articleId": "a16"
+    "articleId": "a14"
   },
   {
-    "title": "探索20年：中美企业养老金投资运营制度比较",
-    "link": "https://opinion.caixin.com/2026-12-01/102510490.html",
-    "pubDate": "2026-12-01T18:47:39+08:00",
-    "description": "2006年，中国第一只企业年金计划开始投资运作。截至2025年末，全国建立企业年金的企业达17.79万家，参加职工3342.99万人，积累基金4.21万亿元。 本文在回顾企业年金投资运营20年的发展历程基础上，结合美国401(k)计划的投资运营做法，对两国制度的特点作一比较。两国国情和体制各不相同，...",
+    "title": "夜读精选｜港府力拓人民币应用场景 将以人民币支付每年逾42亿东江水费",
+    "link": "https://www.caixin.com/2026-12-01/102510567.html",
+    "pubDate": "2026-12-01T20:54:20+08:00",
+    "description": "",
     "image": "",
     "sourceId": "caixin",
     "sourceName": "财新网",
     "sourceFull": "财新网",
     "paywall": true,
-    "aiSummary": "自2004年建立制度以来，中国企业年金经过20年探索，已形成符合国",
-    "articleId": "a17"
+    "articleId": "a15"
   },
   {
-    "title": "中方是否愿意促成朝美领导人会晤？外交部回应",
-    "link": "https://www.cls.cn/detail/2549543",
-    "pubDate": "2026-12-01T18:47:58+08:00",
-    "description": "12月1日，外交部发言人毛宁主持例行记者会。\n\n法新社记者提问，中方是否愿意促成朝鲜领导人金正恩与美国总统特朗普之间的会晤？\n\n毛宁表示，我们认为维护半岛和平稳定、推动半岛问题政治解决是符合各方利益的。中方支持一切有利于维护地区和平稳定、推进半岛问题政治解决的努力。",
+    "title": "港府力拓人民币应用场景 将以人民币支付每年逾42亿东江水费",
+    "link": "https://finance.caixin.com/2026-12-01/102510554.html",
+    "pubDate": "2026-12-01T20:54:20+08:00",
+    "description": "",
+    "image": "",
+    "sourceId": "caixin",
+    "sourceName": "财新网",
+    "sourceFull": "财新网",
+    "paywall": true,
+    "articleId": "a16"
+  },
+  {
+    "title": "DeepSeek开源生产级昇腾推理代码",
+    "link": "https://www.cls.cn/detail/2549956",
+    "pubDate": "2026-12-01T20:54:39+08:00",
+    "description": "DeepSeek开源生产级昇腾推理代码：新一代国产算力按最高标准提供AI推理服务的能力已在业务中得到验证",
     "image": "",
     "sourceId": "cls",
     "sourceName": "财联社",
     "sourceFull": "财联社",
     "paywall": false,
-    "aiSummary": "12月1日，外交部发言人毛宁在例行记者会上，就中方是否愿意促",
-    "articleId": "a18"
-  },
-  {
-    "title": "视线｜美军引爆4.4吨“陈年炸药” ，环境风险如何控制 ？",
-    "link": "https://photos.caixin.com/2026-12-01/102510399.html",
-    "pubDate": "2026-12-01T18:47:39+08:00",
-    "description": "【财新网】截至当地时间2026年11月30日，美国环保署的人员在爱荷华州米德尔敦陆军弹药厂周边地区共采集了超过3300个空气、水、土壤和粉尘样本。其中1634个样本是在爆炸前采集的，1707个样本是在爆炸后采集。采样包含游乐场、公园、学校、日托中心和教堂等27个公共场所，以及在密西西比河流域的农场和...",
-    "image": "https://img.caixin.com/2026-12-01/179610660321740_560_373.jpg",
-    "sourceId": "caixin",
-    "sourceName": "财新网",
-    "sourceFull": "财新网",
-    "paywall": true,
-    "aiSummary": "*Checking word count and constraints:*\n    *   *Word count check:*\n        \"202",
-    "articleId": "a19"
-  },
-  {
-    "title": "人事观察｜湖南省委换届 四名“70后”新晋常委",
-    "link": "https://china.caixin.com/2026-12-01/102510469.html",
-    "pubDate": "2026-12-01T18:47:39+08:00",
-    "description": "【财新网】2026年11月底，多省份党委密集完成换届。11月29日，在湖南省委十三届一次全会上，12人当选湖南省委常委，包括四名新常委，分别是湖南省副省长、长沙市委书记陈竞，湖南省副省长余红胜，湘潭市委书记胡贺波，湘西州委书记刘涛。\n\n据新华社消息，11月29日，中国共产党湖南省第十三届委员会第一次...",
-    "image": "https://img.caixin.com/2026-12-01/179611059741293_560_373.jpg",
-    "sourceId": "caixin",
-    "sourceName": "财新网",
-    "sourceFull": "财新网",
-    "paywall": true,
-    "aiSummary": "2026年11月29日，湖南省委完成换届选举，王志军当",
-    "articleId": "a20"
-  },
-  {
-    "title": "人事观察｜任职商务部多年 56岁王旭履新天津市委副书记",
-    "link": "https://china.caixin.com/2026-12-01/102510542.html",
-    "pubDate": "2026-12-01T18:47:39+08:00",
-    "description": "【财新网】继北京、重庆、山东、湖北之后，天津亦再有高层补位。上述省份均将在2027年上半年换届。\n\n根据官方消息，天津市第十三次党代会将于2027年上半年召开。除了王旭，2026年以来，天津市委统战部长张玲、市委教育工委书记谢元先后到位。现任天津市委常委中，市长张工已年逾65岁（1961年8月生），...",
-    "image": "https://img.caixin.com/2026-12-01/179612057092932_560_373.jpg",
-    "sourceId": "caixin",
-    "sourceName": "财新网",
-    "sourceFull": "财新网",
-    "paywall": true,
-    "aiSummary": "据财新网报道，现年56岁、曾长期任职于商务部的王旭已",
-    "articleId": "a21"
-  },
-  {
-    "title": "图集｜韩国山火过火面积达37.81公顷 8级大风导致火情迅速扩散",
-    "link": "https://photos.caixin.com/2026-12-01/102510520.html",
-    "pubDate": "2026-12-01T18:47:39+08:00",
-    "description": "【财新网】据韩联社报道，当地时间2026年12月1日凌晨3时9分许，韩国东部江原道江陵市城山面发生山林火灾。据11:31最新消息，山林受灾估算面积为37.81公顷（378100平方米），相当于约53个足球场大小。山火借强风蔓延，一度引发烧至民宅的担忧，但经核实仅有1栋仓库约一半被烧毁。\n\n据韩联社报...",
-    "image": "https://img.caixin.com/2026-12-01/179611892077366_560_373.jpg",
-    "sourceId": "caixin",
-    "sourceName": "财新网",
-    "sourceFull": "财新网",
-    "paywall": true,
-    "aiSummary": "2026年12月1日凌晨，韩国江原道江陵市发生山",
-    "articleId": "a22"
+    "articleId": "a17"
   },
   {
     "title": "Some U.S. food banks see demand top pandemic levels",
@@ -469,8 +396,7 @@ const ALL_ARTICLES = [
     "sourceName": "CNBC",
     "sourceFull": "CNBC 财经",
     "paywall": false,
-    "aiSummary": "根据CNBC报道，受持续通胀及联邦援助削减影响，美国多地食物银行的需求已",
-    "articleId": "a23"
+    "articleId": "a18"
   },
   {
     "title": "U.S. Judge rules FCC violated ABC's free speech rights to please Trump",
@@ -482,45 +408,91 @@ const ALL_ARTICLES = [
     "sourceName": "NPR Business",
     "sourceFull": "NPR 商业",
     "paywall": false,
-    "articleId": "a24"
+    "articleId": "a19"
   },
   {
-    "title": "What to know before using AI agents for Black Friday shopping",
-    "link": "https://www.npr.org/2026/11/25/nx-s1-6048524/what-to-know-before-using-ai-agents-for-black-friday-shopping",
-    "pubDate": "Wed, 25 Nov 2026 08:51:56 -0500",
-    "description": "A pop-up shop for \"dots\" a personal assistant agent at the OpenAI developers conference on September 29, 2026 in San Francisco, California. Sam Altman...",
+    "title": "英伟达盘前涨幅扩大至5% AI产业链多领域合作进展密集落地",
+    "link": "https://www.cls.cn/detail/2549902",
+    "pubDate": "2026-12-01T20:54:39+08:00",
+    "description": "英伟达盘前涨幅扩大至5% AI产业链多领域合作进展密集落地",
     "image": "",
-    "sourceId": "npr",
-    "sourceName": "NPR Business",
-    "sourceFull": "NPR 商业",
-    "paywall": false,
-    "aiSummary": "根据美国零售联合会（NRF）数据，59%的消费者计划在今年“黑五”使用",
-    "articleId": "a25"
-  },
-  {
-    "title": "一图看懂｜违规减持处罚新规今日施行",
-    "link": "https://www.cls.cn/detail/2549641",
-    "pubDate": "2026-12-01T18:47:58+08:00",
-    "description": "一图看懂｜违规减持处罚新规今日施行：违规减持比例超5%、金额超5亿将被重罚",
-    "image": "https://image.cls.cn/images/20261201/A4V7g9fq50_740x4368.png",
     "sourceId": "cls",
     "sourceName": "财联社",
     "sourceFull": "财联社",
     "paywall": false,
-    "aiSummary": "据财联社报道，关于违规减持处罚的新规于今日起正式施行。新",
-    "articleId": "a26"
+    "articleId": "a20"
   },
   {
-    "title": "Cerebras盘前涨超9% | Cerebras美股盘前涨超9%，公司与英伟达合作，加速智能体推理。",
-    "link": "https://www.yicai.com/brief/103462769.html",
-    "pubDate": "2026-12-01T18:47:41+08:00",
-    "description": "18:30【Cerebras盘前涨超9%】Cerebras美股盘前涨超9%，公司与英伟达合作，加速智能体推理。",
+    "title": "申昊科技：拟8820万元出售一批高性能服务器 | 申昊科技公告，公司拟向客户C出售一批高性能服务器，交易金额8820万元。",
+    "link": "https://www.yicai.com/brief/103463103.html",
+    "pubDate": "2026-12-01T20:54:22+08:00",
+    "description": "20:45【申昊科技：拟8820万元出售一批高性能服务器】申昊科技公告，公司拟向客户C出售一批高性能服务器，交易金额8820万元。",
     "image": "",
     "sourceId": "yicai",
     "sourceName": "第一财经",
     "sourceFull": "第一财经",
     "paywall": false,
-    "articleId": "a27"
+    "articleId": "a21"
+  },
+  {
+    "title": "第十届“读懂中国国际会议”召开 财新获邀在分论坛作主题发言",
+    "link": "https://www.caixin.com/2026-12-01/102510574.html",
+    "pubDate": "2026-12-01T20:54:20+08:00",
+    "description": "",
+    "image": "",
+    "sourceId": "caixin",
+    "sourceName": "财新网",
+    "sourceFull": "财新网",
+    "paywall": true,
+    "articleId": "a22"
+  },
+  {
+    "title": "蚂蚁旗下数据库OceanBase首轮融资超40亿元 投后估值超240亿元",
+    "link": "https://www.caixin.com/2026-12-01/102510568.html",
+    "pubDate": "2026-12-01T20:54:20+08:00",
+    "description": "",
+    "image": "",
+    "sourceId": "caixin",
+    "sourceName": "财新网",
+    "sourceFull": "财新网",
+    "paywall": true,
+    "articleId": "a23"
+  },
+  {
+    "title": "人事观察｜任职商务部多年 56岁王旭履新天津市委副书记",
+    "link": "https://china.caixin.com/2026-12-01/102510542.html",
+    "pubDate": "2026-12-01T20:54:20+08:00",
+    "description": "",
+    "image": "",
+    "sourceId": "caixin",
+    "sourceName": "财新网",
+    "sourceFull": "财新网",
+    "paywall": true,
+    "articleId": "a24"
+  },
+  {
+    "title": "图集｜韩国山火过火面积达37.81公顷 8级大风导致火情迅速扩散",
+    "link": "https://photos.caixin.com/2026-12-01/102510520.html",
+    "pubDate": "2026-12-01T20:54:20+08:00",
+    "description": "",
+    "image": "",
+    "sourceId": "caixin",
+    "sourceName": "财新网",
+    "sourceFull": "财新网",
+    "paywall": true,
+    "articleId": "a25"
+  },
+  {
+    "title": "探索20年：中美企业养老金投资运营制度比较",
+    "link": "https://opinion.caixin.com/2026-12-01/102510490.html",
+    "pubDate": "2026-12-01T20:54:20+08:00",
+    "description": "",
+    "image": "",
+    "sourceId": "caixin",
+    "sourceName": "财新网",
+    "sourceFull": "财新网",
+    "paywall": true,
+    "articleId": "a26"
   },
   {
     "title": "Netflix taps seasoned WBD execs for new film label",
@@ -532,8 +504,7 @@ const ALL_ARTICLES = [
     "sourceName": "CNBC",
     "sourceFull": "CNBC 财经",
     "paywall": false,
-    "aiSummary": "Netflix近日聘请华纳兄弟探索频道前高管Pam Abdy和Mike De Luca成立新",
-    "articleId": "a28"
+    "articleId": "a27"
   },
   {
     "title": "'Hunger Games' feasts at lackluster Thanksgiving box office",
@@ -545,7 +516,7 @@ const ALL_ARTICLES = [
     "sourceName": "CNBC",
     "sourceFull": "CNBC 财经",
     "paywall": false,
-    "articleId": "a29"
+    "articleId": "a28"
   },
   {
     "title": "Netflix's gaming strategy is maturing. Will it pay off?",
@@ -557,7 +528,7 @@ const ALL_ARTICLES = [
     "sourceName": "CNBC",
     "sourceFull": "CNBC 财经",
     "paywall": false,
-    "articleId": "a30"
+    "articleId": "a29"
   },
   {
     "title": "Inflation has shoppers hunting for value. That bodes well for Black Friday",
@@ -569,7 +540,7 @@ const ALL_ARTICLES = [
     "sourceName": "CNBC",
     "sourceFull": "CNBC 财经",
     "paywall": false,
-    "articleId": "a31"
+    "articleId": "a30"
   },
   {
     "title": "Microdrama apps chase profits as Hollywood moves into short-form, vertical video",
@@ -581,7 +552,7 @@ const ALL_ARTICLES = [
     "sourceName": "CNBC",
     "sourceFull": "CNBC 财经",
     "paywall": false,
-    "articleId": "a32"
+    "articleId": "a31"
   },
   {
     "title": "Macy's postpones Thanksgiving Day Parade due to severe weather",
@@ -593,7 +564,7 @@ const ALL_ARTICLES = [
     "sourceName": "CNBC",
     "sourceFull": "CNBC 财经",
     "paywall": false,
-    "articleId": "a33"
+    "articleId": "a32"
   },
   {
     "title": "Secondhand shopping is going mainstream this holiday season as consumers seek value",
@@ -605,7 +576,7 @@ const ALL_ARTICLES = [
     "sourceName": "CNBC",
     "sourceFull": "CNBC 财经",
     "paywall": false,
-    "articleId": "a34"
+    "articleId": "a33"
   },
   {
     "title": "Retail turnarounds are taking hold just in time for the holiday season",
@@ -617,7 +588,7 @@ const ALL_ARTICLES = [
     "sourceName": "CNBC",
     "sourceFull": "CNBC 财经",
     "paywall": false,
-    "articleId": "a35"
+    "articleId": "a34"
   },
   {
     "title": "Best Buy reports comparable sales growth of 6.1%, highest in five years",
@@ -628,6 +599,18 @@ const ALL_ARTICLES = [
     "sourceId": "cnbc",
     "sourceName": "CNBC",
     "sourceFull": "CNBC 财经",
+    "paywall": false,
+    "articleId": "a35"
+  },
+  {
+    "title": "AI is coming for Santa's job. How much is a human ho-ho-ho really worth?",
+    "link": "https://www.npr.org/sections/planet-money/2026/12/01/g-s1-155890/ai-is-coming-for-santas-job-how-much-is-a-human-ho-ho-ho-really-worth",
+    "pubDate": "Tue, 01 Dec 2026 06:30:00 -0500",
+    "description": "A human Santa hide caption\n\nThis first appeared in the Planet Money newsletter. You can sign up here.\n\nIt's not every day you get an email from someon...",
+    "image": "",
+    "sourceId": "npr",
+    "sourceName": "NPR Business",
+    "sourceFull": "NPR 商业",
     "paywall": false,
     "articleId": "a36"
   },
@@ -740,11 +723,11 @@ const ALL_ARTICLES = [
     "articleId": "a45"
   },
   {
-    "title": "Why Deutsche Bank’s CEO should not rest easy",
-    "link": "https://www.ft.com/content/d589477c-7108-4827-a6c6-91307e700f79?syn-25a6b1a6=1",
-    "pubDate": "Tue, 01 Dec 2026 05:00:28 GMT",
-    "description": "Despite progress under Christian Sewing, recent revelations point to a toxic legacy at the lender and the emergence of new risks",
-    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2F60302b3e-cd83-44df-aa91-a75c31ccd89d.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down",
+    "title": "Trump and Huang can’t save each other",
+    "link": "https://www.ft.com/content/3dc57e6d-04e6-4947-a431-d9cf505592e6?syn-25a6b1a6=1",
+    "pubDate": "Tue, 01 Dec 2026 12:38:55 GMT",
+    "description": "Going all in on the Nvidia founder is the US president’s biggest gamble — and it might not pay off in post-midterm America",
+    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2F28f32086-65d9-44b9-af15-c2ec799686d5.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down",
     "sourceId": "ft",
     "sourceName": "Financial Times",
     "sourceFull": "金融时报",
@@ -752,11 +735,11 @@ const ALL_ARTICLES = [
     "articleId": "a46"
   },
   {
-    "title": "Ford to end German car production after 100-year history",
-    "link": "https://www.ft.com/content/0501d9c4-5182-4808-adec-1938ec5d5586?syn-25a6b1a6=1",
-    "pubDate": "Tue, 01 Dec 2026 09:57:33 GMT",
-    "description": "US carmaker expected to say it will stop making cars in Cologne from mid-2028, leading to loss of 2,300 jobs",
-    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2Ff5a41836-8fb5-4555-8cf4-9b3e6f1b0650.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down",
+    "title": "Lagarde set to be named World Economic Forum chair",
+    "link": "https://www.ft.com/content/2a4f40ea-c83c-4d00-88de-cb623a999c71?syn-25a6b1a6=1",
+    "pubDate": "Tue, 01 Dec 2026 10:35:30 GMT",
+    "description": "European Central Bank president’s appointment ends period of leadership uncertainty at body behind elite conference",
+    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2F054ee9a5-4a64-4cee-a42f-99ab5a314f3b.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down",
     "sourceId": "ft",
     "sourceName": "Financial Times",
     "sourceFull": "金融时报",
@@ -764,16 +747,28 @@ const ALL_ARTICLES = [
     "articleId": "a47"
   },
   {
-    "title": "Inside Rio Tinto’s big bet on lithium",
-    "link": "https://www.ft.com/content/ae41d056-add8-45ac-a164-3a07e828d7eb?syn-25a6b1a6=1",
-    "pubDate": "Tue, 01 Dec 2026 05:00:12 GMT",
-    "description": "Miner says low-cost direct extraction techniques will insulate it from volatile lithium market dominated by China",
-    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2F72486cb1-5ed3-4ff0-8861-a8a73d8d8e22.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down",
+    "title": "Prada Group changes its name to 1913",
+    "link": "https://www.ft.com/content/af8b2803-bfaf-45e4-90ba-2f45fe721c4f?syn-25a6b1a6=1",
+    "pubDate": "Tue, 01 Dec 2026 11:07:35 GMT",
+    "description": "Corporate renaming aims to differentiate brands from their parent company and pay homage to Italian luxury label’s origins",
+    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2Fff0eaf0b-5796-4525-ade4-087a34fb2777.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down",
     "sourceId": "ft",
     "sourceName": "Financial Times",
     "sourceFull": "金融时报",
     "paywall": true,
     "articleId": "a48"
+  },
+  {
+    "title": "Why Wall St. Doesn’t Seem to Mind Calls to Slow A.I.",
+    "link": "https://www.nytimes.com/2026/12/01/business/dealbook/anthropic-ai-government-guardrails.html",
+    "pubDate": "Tue, 01 Dec 2026 12:48:38 +0000",
+    "description": "Anthropic’s chief executive, Dario Amodei, called for tougher government guardrails on his industry. Investors still piled into his company’s shares.",
+    "image": "https://static01.nyt.com/images/2026/12/01/multimedia/01db-amodei-zhgk/01db-amodei-zhgk-mediumSquareAt3X.jpg",
+    "sourceId": "nyt",
+    "sourceName": "NYT Business",
+    "sourceFull": "纽约时报商业版",
+    "paywall": true,
+    "articleId": "a49"
   },
   {
     "title": "Nvidia Ignored Warning Signs as Chinese Chip Smuggling Fears Rose",
@@ -785,31 +780,31 @@ const ALL_ARTICLES = [
     "sourceName": "NYT Business",
     "sourceFull": "纽约时报商业版",
     "paywall": true,
-    "articleId": "a49"
+    "articleId": "a50"
   },
   {
     "title": "Binance Executive Tied to Drug Traffickers",
     "link": "https://www.nytimes.com/video/business/100000011292549/binance-executive-tied-to-drug-traffickers.html",
-    "pubDate": "Tue, 01 Dec 2026 10:02:30 +0000",
+    "pubDate": "Tue, 01 Dec 2026 11:27:28 +0000",
     "description": "Binance kept an executive on staff for two months after an internal report raised concerns about his account’s links to illicit networks. Our investig...",
     "image": "",
     "sourceId": "nyt",
     "sourceName": "NYT Business",
     "sourceFull": "纽约时报商业版",
     "paywall": true,
-    "articleId": "a50"
+    "articleId": "a51"
   },
   {
     "title": "Router Glitch Caused Nationwide Ground Stop, F.A.A. Contractor Says",
     "link": "https://www.nytimes.com/2026/12/01/us/faa-nationwide-ground-stop-routers.html",
-    "pubDate": "Tue, 01 Dec 2026 09:14:54 +0000",
+    "pubDate": "Tue, 01 Dec 2026 11:14:08 +0000",
     "description": "L3Harris Technologies, which maintains the U.S. air traffic communication system, said an incompatibility between two types of routers overwhelmed the...",
     "image": "https://static01.nyt.com/images/2026/12/01/multimedia/01xp-groundstop-gkhf/01xp-groundstop-gkhf-mediumSquareAt3X.jpg",
     "sourceId": "nyt",
     "sourceName": "NYT Business",
     "sourceFull": "纽约时报商业版",
     "paywall": true,
-    "articleId": "a51"
+    "articleId": "a52"
   },
   {
     "title": "A White House Ally Could Soon Assume Watchdog Role",
@@ -821,7 +816,7 @@ const ALL_ARTICLES = [
     "sourceName": "NYT Business",
     "sourceFull": "纽约时报商业版",
     "paywall": true,
-    "articleId": "a52"
+    "articleId": "a53"
   },
   {
     "title": "Claiming to Be GTA VI’s Jason Duval, Man Is Accused in D.C. Crime Spree",
@@ -833,7 +828,7 @@ const ALL_ARTICLES = [
     "sourceName": "NYT Business",
     "sourceFull": "纽约时报商业版",
     "paywall": true,
-    "articleId": "a53"
+    "articleId": "a54"
   },
   {
     "title": "College Board Says Hackers Used A.I. Tool to Access Student Accounts",
@@ -845,7 +840,7 @@ const ALL_ARTICLES = [
     "sourceName": "NYT Business",
     "sourceFull": "纽约时报商业版",
     "paywall": true,
-    "articleId": "a54"
+    "articleId": "a55"
   },
   {
     "title": "Fired Warner Bros. Film Chiefs Land at Netflix",
@@ -857,7 +852,7 @@ const ALL_ARTICLES = [
     "sourceName": "NYT Business",
     "sourceFull": "纽约时报商业版",
     "paywall": true,
-    "articleId": "a55"
+    "articleId": "a56"
   },
   {
     "title": "Nvidia Tightens Chip Controls With Chief Compliance Officer and Tracking Software",
@@ -869,7 +864,7 @@ const ALL_ARTICLES = [
     "sourceName": "NYT Business",
     "sourceFull": "纽约时报商业版",
     "paywall": true,
-    "articleId": "a56"
+    "articleId": "a57"
   },
   {
     "title": "Unions Put Health Care Atop Wish List for Democrats in Congress",
@@ -881,31 +876,7 @@ const ALL_ARTICLES = [
     "sourceName": "NYT Business",
     "sourceFull": "纽约时报商业版",
     "paywall": true,
-    "articleId": "a57"
-  },
-  {
-    "title": "Jensen Huang in the Hot Seat",
-    "link": "https://www.nytimes.com/2026/11/30/business/dealbook/jensen-huang-washington-hearings.html",
-    "pubDate": "Mon, 30 Nov 2026 17:41:48 +0000",
-    "description": "Nvidia’s newly reinstated chief executive is set to testify on Capitol Hill this week. Lawmakers want to know how advanced Nvidia chips ended up in Ch...",
-    "image": "https://static01.nyt.com/images/2026/11/30/multimedia/30db-huang-hmjl/30db-huang-hmjl-mediumSquareAt3X.jpg",
-    "sourceId": "nyt",
-    "sourceName": "NYT Business",
-    "sourceFull": "纽约时报商业版",
-    "paywall": true,
     "articleId": "a58"
-  },
-  {
-    "title": "How Nvidia became a money-making machine worth trillions",
-    "link": "https://www.bbc.co.uk/news/articles/cmlywr43871do?at_medium=RSS&at_campaign=rss",
-    "pubDate": "Tue, 01 Dec 2026 10:22:28 GMT",
-    "description": "In just a few years, the chipmaker has grown to become one of the world's most important technology companies. The BBC breaks down its spectacular ris...",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5d2f/live/43a0cc00-ed64-11f1-99b6-a35a62fa4264.png",
-    "sourceId": "bbc",
-    "sourceName": "BBC Business",
-    "sourceFull": "BBC 商业",
-    "paywall": false,
-    "articleId": "a59"
   },
   {
     "title": "Thames Water's lenders submit last ditch rescue plan",
@@ -917,7 +888,7 @@ const ALL_ARTICLES = [
     "sourceName": "BBC Business",
     "sourceFull": "BBC 商业",
     "paywall": false,
-    "articleId": "a60"
+    "articleId": "a59"
   },
   {
     "title": "Anthropic says it has found theoretical weaknesses in encryption technology",
@@ -929,14 +900,26 @@ const ALL_ARTICLES = [
     "sourceName": "BBC Business",
     "sourceFull": "BBC 商业",
     "paywall": false,
+    "articleId": "a60"
+  },
+  {
+    "title": "How Nvidia became a money-making machine worth trillions",
+    "link": "https://www.bbc.co.uk/news/articles/cmlywr43871do?at_medium=RSS&at_campaign=rss",
+    "pubDate": "Tue, 01 Dec 2026 10:22:28 GMT",
+    "description": "In just a few years, the chipmaker has grown to become one of the world's most important technology companies. The BBC breaks down its spectacular ris...",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5d2f/live/43a0cc00-ed64-11f1-99b6-a35a62fa4264.png",
+    "sourceId": "bbc",
+    "sourceName": "BBC Business",
+    "sourceFull": "BBC 商业",
+    "paywall": false,
     "articleId": "a61"
   },
   {
     "title": "Post Office Horizon scandal victim calls for action as inquiry focuses on 15 suspects",
     "link": "https://www.bbc.co.uk/news/articles/cw9876v28l8no?at_medium=RSS&at_campaign=rss",
-    "pubDate": "Tue, 01 Dec 2026 10:42:32 GMT",
+    "pubDate": "Tue, 01 Dec 2026 11:49:59 GMT",
     "description": "More than 900 sub-postmasters were wrongly prosecuted due to incorrect information provided by the Horizon computer system.",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1974/live/f9e32e00-ed5e-11f1-9bb9-6fa67422c9c5.jpg",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6f88/live/1df77830-ed75-11f1-99b6-a35a62fa4264.png",
     "sourceId": "bbc",
     "sourceName": "BBC Business",
     "sourceFull": "BBC 商业",
@@ -992,11 +975,11 @@ const ALL_ARTICLES = [
     "articleId": "a66"
   },
   {
-    "title": "Trump is making his tariff wall impossible to dismantle",
-    "link": "https://www.ft.com/content/bb3d3992-33df-416d-bc63-4e610983a55f",
-    "pubDate": "Tue, 01 Dec 2026 05:00:28 GMT",
-    "description": "Restrictive trade policies are notoriously tricky to lift once vested interests come to rely on them",
-    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2Fb7ea6342-8aae-4e3c-b0fb-1ad581e41349.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down",
+    "title": "Trump’s big healthcare cuts begin to bite",
+    "link": "https://www.ft.com/content/27984602-8372-400f-a71f-cd9023f26aa8",
+    "pubDate": "Tue, 01 Dec 2026 11:00:01 GMT",
+    "description": "Democrats say reversing Medicaid reforms will be a top priority after midterm elections rout",
+    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2F95f99cf6-1f38-4716-a52d-1fc697ef6873.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down",
     "sourceId": "ft",
     "sourceName": "Financial Times",
     "sourceFull": "金融时报",
@@ -1004,11 +987,11 @@ const ALL_ARTICLES = [
     "articleId": "a67"
   },
   {
-    "title": "Eurozone inflation eases to 3.7% in November",
-    "link": "https://www.ft.com/content/70330e23-e499-40bc-abcd-ab54a93b3128?syn-25a6b1a6=1",
-    "pubDate": "Tue, 01 Dec 2026 10:25:45 GMT",
-    "description": "Consumer price growth remains far above the ECB’s 2% target",
-    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2F1548c4a7-cca8-4672-86e0-5a7e410759a4.png?source=next-home-page&dpr=2&width=580&fit=scale-down",
+    "title": "Ford to end German car production after 100-year history",
+    "link": "https://www.ft.com/content/0501d9c4-5182-4808-adec-1938ec5d5586?syn-25a6b1a6=1",
+    "pubDate": "Tue, 01 Dec 2026 11:58:29 GMT",
+    "description": "US carmaker will stop making cars in Cologne from mid-2028, leading to loss of 2,300 jobs",
+    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2Ff5a41836-8fb5-4555-8cf4-9b3e6f1b0650.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down",
     "sourceId": "ft",
     "sourceName": "Financial Times",
     "sourceFull": "金融时报",
@@ -1016,11 +999,11 @@ const ALL_ARTICLES = [
     "articleId": "a68"
   },
   {
-    "title": "World’s biggest miners suffer $500bn hit as AI boom fades",
-    "link": "https://www.ft.com/content/88753f9b-75e1-4c0f-8950-257f9863c194?syn-25a6b1a6=1",
-    "pubDate": "Tue, 01 Dec 2026 05:00:28 GMT",
-    "description": "MSCI metals and mining index has fallen by more than a quarter since peaking in August",
-    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2F83b305ec-7d92-439f-ada0-1095e0ea4b3d.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down",
+    "title": "Eurozone inflation eases to 3.7% in November",
+    "link": "https://www.ft.com/content/70330e23-e499-40bc-abcd-ab54a93b3128?syn-25a6b1a6=1",
+    "pubDate": "Tue, 01 Dec 2026 10:43:20 GMT",
+    "description": "Consumer price growth remains far above the ECB’s 2% target",
+    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2F1548c4a7-cca8-4672-86e0-5a7e410759a4.png?source=next-home-page&dpr=2&width=580&fit=scale-down",
     "sourceId": "ft",
     "sourceName": "Financial Times",
     "sourceFull": "金融时报",
@@ -1150,7 +1133,7 @@ const ALL_ARTICLES = [
   {
     "title": "Nvidia's Huang faces national security questions from Congress over alleged China spy",
     "link": "https://www.bbc.co.uk/news/articles/cv5y1l4k1gwdo?at_medium=RSS&at_campaign=rss",
-    "pubDate": "Tue, 01 Dec 2026 07:59:30 GMT",
+    "pubDate": "Tue, 01 Dec 2026 12:13:15 GMT",
     "description": "The Nvidia CEO's questioning could become a politically tricky subject for Donald Trump.",
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9abf/live/6727fe60-eceb-11f1-bea7-dbdff43ac2cf.jpg",
     "sourceId": "bbc",
@@ -1196,7 +1179,7 @@ const ALL_ARTICLES = [
     "articleId": "a83"
   }
 ];
-const BUILD_TIME = "2026-12-01T18:55:49.842813+08:00";
+const BUILD_TIME = "2026-12-01T21:12:06.279515+08:00";
 let activeSource = 'all';
 let searchKeyword = '';
 
@@ -1303,6 +1286,7 @@ function renderReadingShell(a, bodyHtml) {
     h += '<div class="ai-summary">';
     h += '<div class="ai-summary-label">AI 摘要</div>';
     h += '<p>' + escapeHtml(a.aiSummary) + '</p>';
+    h += '<p class="ai-summary-note">由 AI 基于公开报道自动生成，可能存在误差，仅供参考，不构成投资建议。</p>';
     h += '</div>';
   }
   if (a.link) h += '<a class="read-original" href="' + a.link + '" target="_blank" rel="noopener">阅读原文 →</a>';
