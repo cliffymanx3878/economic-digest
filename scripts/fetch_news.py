@@ -277,23 +277,24 @@ def fetch_cn_site(source):
             if len(articles) >= 8:
                 break
 
-        # 对所有新闻并发提取正文
-        from concurrent.futures import ThreadPoolExecutor, as_completed
-        with ThreadPoolExecutor(max_workers=8) as executor:
-            future_to_idx = {}
-            for i, art in enumerate(articles):
-                future = executor.submit(fetch_article_description, art["link"])
-                future_to_idx[future] = i
-            for future in as_completed(future_to_idx, timeout=40):
-                idx = future_to_idx[future]
-                try:
-                    desc_text, img_url = future.result()
-                    if desc_text:
-                        articles[idx]["description"] = desc_text
-                    if img_url:
-                        articles[idx]["image"] = img_url
-                except Exception:
-                    pass
+        # 免费媒体并发提取正文（付费媒体前端直接跳转原文，不抓取详情页）
+        if not source.get("paywall", False):
+            from concurrent.futures import ThreadPoolExecutor, as_completed
+            with ThreadPoolExecutor(max_workers=8) as executor:
+                future_to_idx = {}
+                for i, art in enumerate(articles):
+                    future = executor.submit(fetch_article_description, art["link"])
+                    future_to_idx[future] = i
+                for future in as_completed(future_to_idx, timeout=40):
+                    idx = future_to_idx[future]
+                    try:
+                        desc_text, img_url = future.result()
+                        if desc_text:
+                            articles[idx]["description"] = desc_text
+                        if img_url:
+                            articles[idx]["image"] = img_url
+                    except Exception:
+                        pass
     except Exception as e:
         print(f"  [WARN] 抓取 {source['name']} 失败: {e}")
     return articles
@@ -431,7 +432,7 @@ def fetch_all_news():
 
 # 动态查询失败时的兜底模型（按优先级）
 FALLBACK_MODELS = [
-    "gemini-3-flash", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash",
+    "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3-flash", "gemini-2.0-flash",
 ]
 _WORKING_MODEL = None        # 运行期缓存已验证可用的模型
 _MODEL_CANDIDATES = None      # 运行期缓存该 key 可用模型列表
@@ -440,14 +441,32 @@ GEMINI_URL_TPL = GEMINI_BASE + "/models/{model}:generateContent"
 GEMINI_LIST_URL = GEMINI_BASE + "/models"
 # 输入正文最多送入的字符数（保守，节省 token）
 AI_INPUT_CHAR_LIMIT = 8000
+# 排除非纯文本摘要用途的模型关键字
+_EXCLUDED_MODEL_KEYWORDS = (
+    "image", "tts", "audio", "live", "robotics", "computer-use",
+    "deep-research", "embedding", "aqa", "vision", "learnlm", "gemma",
+)
 
 
 def get_gemini_key():
     return os.environ.get("GEMINI_API_KEY", "").strip()
 
 
+def is_valid_summary(text):
+    """校验 AI 摘要是否完整有效（过滤旧版本被截断或混入思考草稿的摘要）"""
+    if not text:
+        return False
+    s = text.strip()
+    if len(s) < 60:
+        return False
+    bad_markers = ("Checking word count", "Word count check", "Thinking Process", "**Draft")
+    if any(m in s for m in bad_markers) or s.startswith("*"):
+        return False
+    return True
+
+
 def list_available_models(api_key):
-    """调用 list models 端点，返回该 key 支持 generateContent 的模型（flash 优先排序）"""
+    """调用 list models 端点，返回该 key 支持文本 generateContent 的模型（稳定 flash 优先）"""
     try:
         resp = requests.get(GEMINI_LIST_URL, params={"key": api_key}, timeout=30)
         if resp.status_code != 200:
@@ -458,20 +477,29 @@ def list_available_models(api_key):
             if "generateContent" not in m.get("supportedGenerationMethods", []):
                 continue
             name = m.get("name", "").replace("models/", "").strip()
-            if name:
-                names.append(name)
+            low = name.lower()
+            if not name or not low.startswith("gemini-"):
+                continue
+            if any(k in low for k in _EXCLUDED_MODEL_KEYWORDS):
+                continue
+            names.append(name)
 
         def rank(n):
             low = n.lower()
-            if "flash" in low and "lite" not in low:
+            is_unstable = 1 if ("preview" in low or "exp" in low or "latest" in low) else 0
+            if "2.5-flash" in low and "lite" not in low:
                 group = 0
-            elif "flash" in low:
+            elif "3-flash" in low or "3.0-flash" in low:
                 group = 1
-            elif "pro" in low:
+            elif "flash" in low and "lite" not in low:
                 group = 2
-            else:
+            elif "flash" in low:
                 group = 3
-            return (group, n)
+            elif "pro" in low:
+                group = 4
+            else:
+                group = 5
+            return (group, is_unstable, n)
 
         names.sort(key=rank)
         return names
@@ -511,12 +539,17 @@ def generate_ai_summary(article, api_key):
     prompt = (
         "你是资深财经编辑。请根据下面的财经新闻，用简体中文写一段客观、准确的摘要，"
         "提炼核心事实、关键数据及其可能的影响；只基于原文，不要编造，不要标题党，"
+        "不要给出任何买卖或投资建议，直接输出摘要正文（无需前后说明），"
         "长度控制在120到200字之间。\n\n"
         f"来源：{source}\n标题：{title}\n正文：{content}"
     )
-    payload = {
+    base_payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 600},
+        "generationConfig": {
+            "temperature": 0.3,
+            "maxOutputTokens": 2048,
+            "thinkingConfig": {"thinkingBudget": 0},
+        },
         "safetySettings": [
             {"category": c, "threshold": "BLOCK_ONLY_HIGH"}
             for c in ["HARM_CATEGORY_HARASSMENT", "HARM_CATEGORY_HATE_SPEECH",
@@ -527,7 +560,9 @@ def generate_ai_summary(article, api_key):
     models = [m for m in models if m]
     for model in models:
         url = GEMINI_URL_TPL.format(model=model)
-        for attempt in range(2):
+        payload = json.loads(json.dumps(base_payload))
+        tried_without_thinking = False
+        for attempt in range(3):
             try:
                 resp = requests.post(
                     url, params={"key": api_key}, json=payload,
@@ -536,6 +571,11 @@ def generate_ai_summary(article, api_key):
                 if resp.status_code == 429:
                     # 免费层限流：退避后重试
                     time.sleep(10 * (attempt + 1))
+                    continue
+                if resp.status_code == 400 and "thinking" in resp.text.lower() and not tried_without_thinking:
+                    # 部分模型不支持 thinkingConfig，移除该字段后重试同一模型
+                    payload["generationConfig"].pop("thinkingConfig", None)
+                    tried_without_thinking = True
                     continue
                 if resp.status_code in (400, 404):
                     # 打印真实原因，然后换下一个模型
@@ -547,11 +587,14 @@ def generate_ai_summary(article, api_key):
                 data = resp.json()
                 cand = data.get("candidates", [{}])
                 parts = cand[0].get("content", {}).get("parts", []) if cand else []
-                text = "".join(p.get("text", "") for p in parts).strip()
+                # 过滤掉思考模型可能返回的 thought 片段，只取正式回答
+                text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+                reason = cand[0].get("finishReason", "") if cand else ""
                 if not text:
-                    reason = cand[0].get("finishReason", "") if cand else ""
                     print(f"      [AI] 模型 {model} 返回空内容 (finishReason={reason})")
                     break
+                if reason and reason != "STOP":
+                    print(f"      [AI] 模型 {model} 异常结束 (finishReason={reason}, len={len(text)})")
                 _WORKING_MODEL = model
                 return text
             except Exception as e:
@@ -561,10 +604,11 @@ def generate_ai_summary(article, api_key):
 
 
 def load_existing_summaries():
-    """扫描已提交的 articles/*.json，按 link 建立已生成摘要映射，避免对同一篇重复调用"""
+    """扫描已提交的 articles/*.json，按 link 建立已生成且有效的摘要映射，避免对同一篇重复调用"""
     mapping = {}
     if not os.path.isdir(ARTICLES_DIR):
         return mapping
+    discarded = 0
     for fn in os.listdir(ARTICLES_DIR):
         if not fn.endswith(".json"):
             continue
@@ -573,21 +617,30 @@ def load_existing_summaries():
                 data = json.load(f)
             link, summary = data.get("link"), data.get("aiSummary")
             if link and summary:
-                mapping[link] = summary
+                if is_valid_summary(summary):
+                    mapping[link] = summary
+                else:
+                    discarded += 1
         except Exception:
             pass
+    if discarded:
+        print(f"[AI] 发现 {discarded} 条不完整或异常的历史摘要，将自动重新生成")
     return mapping
 
 
 def enrich_with_ai_summaries(articles):
-    """为每篇文章补 aiSummary：已生成过的复用，只有新文章才调用 Gemini（每篇仅一次）"""
+    """为每篇免费文章补 aiSummary：已生成且有效的复用，只有新文章才调用 Gemini（每篇仅一次）"""
     api_key = get_gemini_key()
     if not api_key:
         print("[AI] 未配置 GEMINI_API_KEY，跳过AI摘要（不影响新闻抓取与展示）")
         return
     existing = load_existing_summaries()
-    new_count, reused, fail_streak = 0, 0, 0
+    new_count, reused, skipped_paywall, fail_streak = 0, 0, 0, 0
     for art in articles:
+        if art.get("paywall"):
+            # 付费媒体前端点击直接跳转原文，不进入站内阅读页，节省 API 配额
+            skipped_paywall += 1
+            continue
         link = art.get("link", "")
         if link in existing and existing[link]:
             art["aiSummary"] = existing[link]
@@ -605,7 +658,7 @@ def enrich_with_ai_summaries(articles):
                 break
         # 间隔约6秒，匹配免费层 RPM≈10，降低429概率
         time.sleep(6)
-    print(f"[AI] 摘要处理完成：本次新生成 {new_count} 条，复用已有 {reused} 条")
+    print(f"[AI] 摘要处理完成：本次新生成 {new_count} 条，复用已有 {reused} 条，跳过付费源 {skipped_paywall} 条")
 
 
 def generate_html(articles):
@@ -712,6 +765,7 @@ button {{ font-family: inherit; cursor: pointer; border: none; background: none;
 .reading-view .ai-summary {{ background: var(--accent-bg); padding: 18px 22px; margin: 4px 0 32px; }}
 .reading-view .ai-summary-label {{ font-family: var(--serif); font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: var(--accent); margin-bottom: 10px; }}
 .reading-view .ai-summary p {{ font-size: 15px; line-height: 1.85; color: var(--ink-soft); margin: 0; }}
+.reading-view .ai-summary-note {{ font-size: 12px; color: var(--ink-muted); margin-top: 10px !important; }}
 .reading-view .no-desc {{ color: var(--ink-muted); font-style: italic; }}
 
 .update-banner {{ display: none; background: var(--accent); color: #fff; text-align: center; padding: 11px 16px; font-size: 14px; cursor: pointer; letter-spacing: 0.5px; position: sticky; top: 0; z-index: 200; }}
@@ -773,7 +827,8 @@ button {{ font-family: inherit; cursor: pointer; border: none; background: none;
 <footer class="footer">
   <p>国际来源：Reuters · Financial Times · The Economist · NYT Business · BBC Business · CNBC · NPR</p>
   <p>国内来源：财新网 · 第一财经 · 证券时报 · 财联社</p>
-  <p style="margin-top:8px;">由 GitHub Actions 每小时云端自动更新 · 内容版权归原媒体所有</p>
+  <p style="margin-top:8px;">由 GitHub Actions 每日定时更新（07:15 / 12:15 / 20:15）· 内容版权归原媒体所有</p>
+  <p>站内 AI 摘要由大模型基于公开报道自动生成，可能存在误差，仅供参考，不构成任何投资建议</p>
 </footer>
 
 <script>
@@ -885,6 +940,7 @@ function renderReadingShell(a, bodyHtml) {{
     h += '<div class="ai-summary">';
     h += '<div class="ai-summary-label">AI 摘要</div>';
     h += '<p>' + escapeHtml(a.aiSummary) + '</p>';
+    h += '<p class="ai-summary-note">由 AI 基于公开报道自动生成，可能存在误差，仅供参考，不构成投资建议。</p>';
     h += '</div>';
   }}
   if (a.link) h += '<a class="read-original" href="' + a.link + '" target="_blank" rel="noopener">阅读原文 →</a>';
